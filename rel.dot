@@ -1,0 +1,38 @@
+digraph REL {
+  graph [rankdir=LR, nodesep=0.6, ranksep=1.0, bgcolor=white, pad=0.3, fontname="Helvetica"];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=14];
+  edge  [fontname="Helvetica", fontsize=10, arrowhead=normal, penwidth=1.4];
+
+  animal [label=<
+   <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#cfe2f7"><B>animal</B></TD></TR>
+    <TR><TD PORT="id" ALIGN="LEFT"><U>id_animal</U></TD><TD>INTEGER</TD><TD>PK</TD></TR>
+    <TR><TD ALIGN="LEFT">nome</TD><TD>VARCHAR(80)</TD><TD>NN</TD></TR>
+    <TR><TD ALIGN="LEFT">especie</TD><TD>VARCHAR(40)</TD><TD>NN</TD></TR>
+    <TR><TD ALIGN="LEFT">idade_aproximada</TD><TD>INTEGER</TD><TD>&gt;= 0</TD></TR>
+    <TR><TD ALIGN="LEFT">sexo</TD><TD>CHAR(1)</TD><TD>NN, M/F</TD></TR>
+    <TR><TD ALIGN="LEFT">descricao</TD><TD>TEXT</TD><TD> </TD></TR>
+    <TR><TD ALIGN="LEFT">situacao</TD><TD>VARCHAR(10)</TD><TD>NN, CHECK</TD></TR>
+   </TABLE>>];
+
+  adocao [label=<
+   <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#cfe2f7"><B>adocao</B></TD></TR>
+    <TR><TD PORT="id" ALIGN="LEFT"><U>id_adocao</U></TD><TD>INTEGER</TD><TD>PK</TD></TR>
+    <TR><TD ALIGN="LEFT"><I>id_animal</I></TD><TD>INTEGER</TD><TD PORT="an">FK, NN, UNIQUE</TD></TR>
+    <TR><TD ALIGN="LEFT"><I>id_responsavel</I></TD><TD>INTEGER</TD><TD PORT="rs">FK, NN</TD></TR>
+    <TR><TD ALIGN="LEFT">data_adocao</TD><TD>DATE</TD><TD>NN</TD></TR>
+   </TABLE>>];
+
+  responsavel [label=<
+   <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#cfe2f7"><B>responsavel</B></TD></TR>
+    <TR><TD PORT="id" ALIGN="LEFT"><U>id_responsavel</U></TD><TD>INTEGER</TD><TD>PK</TD></TR>
+    <TR><TD ALIGN="LEFT">nome_completo</TD><TD>VARCHAR(120)</TD><TD>NN</TD></TR>
+    <TR><TD ALIGN="LEFT">telefone</TD><TD>VARCHAR(20)</TD><TD>NN</TD></TR>
+    <TR><TD ALIGN="LEFT">email</TD><TD>VARCHAR(120)</TD><TD> </TD></TR>
+   </TABLE>>];
+
+  adocao:an:e -> animal:id:w       [label="  fk_adocao_animal\n  (RESTRICT)  "];
+  adocao:rs:e -> responsavel:id:w  [label="  fk_adocao_responsavel\n  (RESTRICT)  "];
+}

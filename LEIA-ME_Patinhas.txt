@@ -1,0 +1,35 @@
+PATINHAS - NOVA INTERFACE
+
+O arquivo app.py é uma nova interface web em Panel. Ele mantém o PostgreSQL,
+SQLAlchemy e as tabelas já existentes (animal, responsavel e adocao).
+O notebook patinhas_crud_animais.ipynb e os scripts SQL originais não precisam
+ser apagados nem substituídos.
+
+1. Coloque app.py e requirements_patinhas.txt na pasta principal do projeto.
+2. Abra um terminal nessa pasta.
+3. Crie/ative o ambiente virtual (se ainda não existir):
+   python3 -m venv .venv
+   source .venv/bin/activate
+4. Instale as dependências:
+   pip install -r requirements_patinhas.txt
+5. Configure a conexão com o PostgreSQL (substitua SUA_SENHA):
+   export PATINHAS_DB_URL="postgresql+psycopg2://postgres:SUA_SENHA@localhost:5432/patinhas"
+6. Inicie a interface:
+   panel serve app.py --show
+
+A interface oferece:
+- Início: indicadores e últimas adoções.
+- Animais: cadastro, edição, exclusão, busca e filtros.
+- Responsáveis: cadastro, edição, exclusão e busca.
+- Adoções: registro e histórico.
+- Relatórios: animais por situação/espécie, adoções por responsável e histórico.
+
+IMPORTANTE:
+- O app pressupõe que o banco patinhas já foi criado e que 01_schema.sql e
+  02_povoamento.sql já foram executados.
+- A situação do animal não é editada manualmente. Ao inserir uma adoção, o
+  gatilho existente do PostgreSQL atualiza a situação para 'Adotado'.
+- O banco bloqueia a exclusão de animais/responsáveis que tenham adoções,
+  respeitando as regras ON DELETE RESTRICT.
+- Não execute novamente 01_schema.sql em um banco com dados que deseja manter,
+  pois o script começa removendo as tabelas existentes.
